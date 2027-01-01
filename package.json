@@ -1,0 +1,14 @@
+{
+  "name": "realtime-ops-dashboard",
+  "version": "0.1.0",
+  "description": "Headless real-time event broker, SSE replay buffer, optimistic state store, and reconnect controller",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node src/demo.ts"
+  }
+}
