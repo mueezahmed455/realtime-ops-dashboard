@@ -1,5 +1,7 @@
 # realtime-ops-dashboard
 
+[![CI](https://github.com/mueezahmed455/realtime-ops-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/mueezahmed455/realtime-ops-dashboard/actions/workflows/ci.yml)
+
 Headless real-time event core written in Node v24 native erasable TypeScript with zero external dependencies.
 
 ## Scope

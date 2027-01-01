@@ -28,6 +28,29 @@ describe('EventBroker', () => {
     assert.deepEqual(seenOther, [2]);
   });
 
+  it('isolates subscriber errors during fan-out without swallowing them', () => {
+    const broker = new EventBroker();
+    const seen: number[] = [];
+
+    broker.subscribe('ops', () => {
+      throw new Error('bad-1');
+    });
+    broker.subscribe('ops', (ev) => seen.push(ev.id));
+
+    assert.throws(() => broker.publish('ops', 'tick', { n: 1 }), /bad-1/);
+    assert.deepEqual(seen, [1]);
+
+    broker.subscribe('ops', () => {
+      throw new Error('bad-2');
+    });
+    assert.throws(
+      () => broker.publish('ops', 'tick', { n: 2 }),
+      (err: unknown) =>
+        err instanceof AggregateError && err.errors.length === 2,
+    );
+    assert.deepEqual(seen, [1, 2]);
+  });
+
   it('replays exactly from Last-Event-ID without gaps while buffered', () => {
     const broker = new EventBroker({ bufferSize: 4 });
     const e1 = broker.publish('ops', 'tick', { n: 1 });

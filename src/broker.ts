@@ -107,8 +107,19 @@ export class EventBroker {
     }
     state.latestId = event.id;
 
+    const errors: unknown[] = [];
     for (const listener of [...state.listeners]) {
-      listener(event);
+      try {
+        listener(event);
+      } catch (err) {
+        errors.push(err);
+      }
+    }
+    if (errors.length === 1) {
+      throw errors[0];
+    }
+    if (errors.length > 1) {
+      throw new AggregateError(errors, 'Multiple broker subscribers threw during publish');
     }
     return event;
   }
